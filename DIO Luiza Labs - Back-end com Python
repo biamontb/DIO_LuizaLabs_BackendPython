@@ -1,0 +1,2251 @@
+DIO Luiza Labs - Back-end com Python 
+
+
+2.0 Introdução a Python
+    Python é uma linguagem muito versátil por possuir tipagem dinâmica e forte, multiplataforma e multiparadigma, comunidade gigante e ativa, curva de aprendizado baixa. Só não é boa para APP Mobile.
+    Python foi desenvolvido por Guido Van Rossum. A ideia inicial era dar continuidade a linguagem ABC, que era desenvolvida no Centro de Pesquisa Holandês (CWI), uma linguagem pensada para iniciantes devido a sua facilidade de aprendizagem e utilização.
+
+    1989 - Desenvolvimento
+    1991 - Versão 0.9.0, Primeira versão pública
+    1995 - Versão 1.2, surgimento da BeOpen Python Labs
+    2000 - Versão 2.0, surgimento da List Comprehensions
+    2001 - Nasce a Python Software Foundation (PSF)
+    2008 - Versão 3.0, resolução de problemas de design e melhor performance.
+
+
+
+Desenvolvendo um Projeto em Python
+
+    Para desenvolver um projeto em Python, é necessário instalar a linguagem e configurar nossa máquina.
+
+    Sistemas Operacionais Linux e MacOS - provavelmente já possuem o Python instalado. Para verificar qual a versão, entre com o comando: python -V ou python3 –V.
+
+    Sistema Operacional Windows - é preciso adquirir o instalador através do link (http://www.python.org. Após baixar o arquivo, faça a instalação seguindo os passos descritos no tutorial (https://python.org.br/instalação-windows/
+
+    VSCode é uma ótima ferramenta gratuíta para executar nossos comandos, por suportar múltiplas tecnologias e boa performance. Você pode adquiri-lo através do link (https://code.visualstudio.com/).
+
+
+
+O Conceito de Programar
+
+    Programar consiste em informar ao computador uma sequência de instruções que devem ser processadas.
+    Imagine uma receita de bolo, precisamos saber os ingredientes e modo de preparo. Ao seguir as instruções corretamente, teremos um bolo no fim do processo.
+    Para fazer essa "receita" precisamos criar um arquivo com extensão py. Com o arquivo criado podemos inserir nossos ingredientes e modo de preparo.
+    Primeira receita:
+
+print("Hello World"). // receita do bolo (código)
+>>> Hello World // bolo (output)
+
+
+
+3.0 Tipos de dados
+
+    Os tipos de dados servem para definir as características e comportamentos de um valor (objeto) para o interpretador. Os tipos built-in (funções, métodos ou módulos que já vêm prontos e disponíveis na própria linguagem) são: 
+
+    Texto - str (Irei ao mercado amanhã.)
+    Numérico - int, float, complex (4, 67, 2.10) 
+    Sequência - list, tuple, range (Matheus, Padaria) 
+    Mapa - dict (chave-valor. chave: idade, valor:10) 
+    Coleção - set, frozenset (semelhante à lista mas sem elementos repetidos) 
+    Booleano - bool (define as condicionais verdadeiro ou falso) 
+    Binário - bytes, bytearray, memoryview 
+
+
+
+Tipos Numéricos
+
+    Inteiros são representados pela classe int e possuem precisão ilimitada. São exemplos válidos de números inteiros: 1, 10, 100, -1, -10, -100, etc.
+
+    Flutuantes são usados para representar os números racionais e sua implementa é feita pela classe float. São exemplos válidos de números de ponto flutuante: 1.5, -10.543, 0.76, etc.
+
+    Booleano é usado para representar verdadeiro ou falso, e é implementado pela classe bool. Em Python o tipo booleano é uma subclasse de int, uma vez que qualquer número diferente de 0 representa verdadeiro e 0 representa falso. São exemplos válidos de booleanos: True e False.
+
+    Strings (cadeia de caracteres) e caracteres são usadas para representar valores alfanuméricos, em Python as strings são definidas utilizando a classe str. São exemplos válidos de string: "Python", 'Python', """Python""", "'Python"', "p". 
+
+
+Interpretador Python 
+
+    O Interpretador Python pode executar em modo que possibilite o desenvolvedor a escrever código, e ver o resultado na hora.
+    Existem duas formas e iniciar o modo interativo, chamado apenas o interpretador (python) ou executando o script com a flag -i (python -i app.py). Isso no terminal do projeto do VSCode.
+
+
+Funções dir e help dir
+
+    Sem argumento, a função dir retorna a lista de nomes no escopo local atual.
+    Com um argumento, a função dir retorna uma lista de atributos válidos para o objeto.
+
+    Por exemplo: dir(100) (trará todos os métodos dentro da classe int, pois 100 é um número inteiro)
+ 
+    help Invoca o sistema de ajuda integrado. É possível fazer buscas em modo interativo ou informar por parâmetro qual o nome do módulo, função, classe, método ou variável. Por exemplo: help() help(100) (trará todos os métodos dentro da classe int, pois 100 é um número inteiro)
+
+
+
+Variáveis
+
+    Em linguagens de programação podemos definir valores que podem sofrer alterações no decorrer da execução do programa. Esses valores recebem o nome de variáveis, pois eles nascem com um valor e não necessariamente devem permanecer com o mesmo durante a execução do programa. Por exemplo:
+
+age = 23
+name = 'Guilherme'
+print(f'Meu nome é {name} e eu tenho {age} ano(s) de idade.') 
+>>> Meu nome é Guilherme e eu tenho 23 ano(s) de idade. 
+
+age, name = (23, 'Guilherme')
+print(f'Meu nome é {name} e eu tenho {age} ano(s) de idade.') 
+>>> Meu nome é Guilherme e eu tenho 23 ano(s) de idade.
+
+
+
+
+Por que não é possível criar uma variável sem atribuir um valor?
+
+    Digamos que temos uma casa muito engraçada, ela não tinha parede, teto e nem nada, então por que ela seria uma casa se não tem nada? Da mesma forma é quando você cria uma variável e não bota nenhum valor nela.
+
+    Respondendo a pergunta, porque a linguagem Python precisa de um valor para automaticamente definir o tipo de dado da variável.
+
+    Perceba que não precisamos definir o tipo de dados da variável, o Python faz isso automaticamente para nós. Por isso não podemos simplesmente criar uma variável sem atribuir um valor. Para alterar o valor da variável basta fazer uma atribuição de um novo valor.
+
+
+
+Constantes
+
+    Constantes são utilizadas para armazenar valores. Uma constante nasce com um valor e permanece com ele até o final da execução do programa, ou seja, o valor é imutável. Por exemplo:
+
+age = 28
+name = 'Guilherme'
+print(f'Meu nome é {name} e eu tenho {age} ano(s) de idade.') 
+>>> Meu nome é Guilherme e eu tenho 28 ano(s) de idade.
+
+age = 27
+name = 'Giovanna' print(f'Meu nome é {name} e eu tenho {age} ano(s) de idade.') 
+>>> Meu nome é Giovanna e eu tenho 27 ano(s) de idade.
+
+
+
+
+Como podemos indicar uma Constante em Python?
+
+    Python não possui uma palavra reservada para informar ao interpretador que o valor é constante. Algumas linguagens (como Java e C) utilizam final e const.
+
+    Em Python usamos a convenção que diz ao programador que a variável é uma constante. Para fazer isso, você deve criar a variável com o nome todo em letras maiúsculas, por exemplo:
+
+ABS_PATH = '/home/guilherme/Document/python_course/'
+DEBUG = True
+STATES = [ 'SP', 'RJ', 'MG', ]
+AMOUNT = 30.2 
+
+
+
+Debug
+    "Debug" refere-se ao processo sistemático de identificar, analisar e resolver erros ou "bugs" no seu código. O objetivo da depuração é garantir que o seu programa funcione conforme o esperado e produza a saída correta.
+
+
+
+Padrão de Nomes para Variáveis
+
+    O padrão de nomes deve ser snake case (Um estilo de nomenclatura em programação onde palavras são escritas em minúsculas e separadas por um sublinhado (_), como nome_do_usuario ou calcular_total).
+
+    Evitar a escolha de nomes sugestivos (p, saq_di, fds).
+
+    Nome de constantes todo em maiúsculo. Pois isso ajuda a manutenabilidade do código tanto para a própria pessoa que programou quanto para a interpretação de outros programadores. Por exemplo: 
+
+nome = "Guilherme" idade = 28 
+nome = 'Giovanna'
+print(nome, idade) 
+
+limite_saque_diario = 1000
+limiteSaqueDiario = 1000 
+
+BRAZILIAN_STATES = ["SP", "RJ", "SC", "RS"] // isso é constante 
+BRAZILIAN_STATES = 10 // o interpretador entende que isso é uma variável normal, sendo uma sintaxe válida 
+print(BRAZILIAN_STATES) 
+
+
+
+Conversão de Tipos Numéricos
+
+    Em algum momentos é necessário converter o tipo de uma variável para manipular de forma diferente. Por exemplo: Variáveis do tipo string, que armazenam números e precisamos fazer alguma operação matemática com esse valor. 
+
+
+--------Inteiro para float--------
+
+'''
+Inteiro
+preco = 10
+print(preco)
+>>> 10
+'''
+
+preco = float(preco)
+print(preco) 
+>>> 10.0 
+
+preco = 10/2
+print(preco) 
+>>> 5.0
+
+preco = 10.30
+print(preco) 
+>>> 10.3 
+
+
+--------Float para Inteiro--------
+
+preco = 10
+print(preco // 2)
+>>> 5
+
+--------Numérico para string--------
+
+preco = 10.50
+idade = 28 
+
+print(str(preco)) 
+>>> 10.5 
+
+print(str(idade)) 
+>>> 28 
+
+texto = f"idade {idade} preco {preco}" print(texto) 
+>>> idade 28 preco 10.5 
+
+--------String para número--------
+
+preco = "10.50"
+idade = "28"
+ 
+print(float(preco))
+>>> 10.50 
+
+print(int(idade))
+>>> 28
+
+--------Erro de conversão--------
+
+preco = "python" print (float(preco)) 
+Traceback (most recent call last): File "main.py", line 3, in print(float(preco)) ValueError: could not convert string to float: 'python' 
+
+print(int(1.9734))
+print(int("10")) 
+
+
+4.0 Operadores Aritméticos (Executam operações matemáticas) 
+
+Adição
+print(1 + 1)
+>>> 2
+
+Subtração 
+print(10 - 2)
+>>> 8
+
+Multiplicação 
+print(4 * 3)
+>>> 12
+
+Divisão 
+print(12 / 3)
+>>> 4.0
+
+Divisão inteira 
+print(12 // 2)
+>>> 6
+
+Módulo (Divisão) 
+print(10 % 3)
+>>> 1
+
+Exponenciação (Ao cubo, Ao quadrado, ...)
+print(2 ** 3)
+>>> 8
+
+Precedência (ordem) de operadores
+    Na matemática existe uma regra que indica quais operações devem ser executadas primeiro. Isso é útil pois ao analisar uma expressão, a depender da ordem das operações o valor pode ser diferente: 
+
+x = 10 - 5 * 2 x é igual a 10 ou 0? Resposta: 0 
+
+    A definição indica a seguinte ordem como a correta: Parêntesis, expoêntes, multiplicações e divisões (da esquerda para a direita), somas e subtrações (da esquerda para direita). Por exemplo:
+
+print(10 - 5 * 2) 
+>>> 0
+
+print((10 - 5) * 2) 
+>>> 10
+
+print(10 ** 2 * 2) 
+>>> 200
+
+print(10 ** (2 * 2)) 
+>>> 10000 
+
+print(10 / 2 * 4) 
+>>> 20.0 
+
+produto_1 = 10
+produto_2 = 20 
+print(produto_1 + produto_2 + 3.5) 
+>>> 33.5 
+
+print(produto_1 + produto_2) print(produto_1 - produto_2) print(produto_1 / produto_2) print(produto_1 // produto_2) print(produto_1 * produto_2) 
+x = 10 + 5 * 4 print(x) 
+
+Operadores de comparação
+    São operadores utilizados para comparar dois valores. Como comparar Igualdade: saldo = 450 saque = 200 
+
+print(saldo == saque) 
+>>> False
+
+Como Comparar Diferença:
+saldo = 450 saque = 200 print(saldo != saque) 
+>>> True
+
+Como Comparar Maior que/Maior ou igual:
+saldo = 450
+saque = 200 print(saldo > saque) 
+>>> True
+
+print (saldo >= saque)
+>>> True
+
+saldo = 200
+saque = 200 
+print(saldo == saque) 
+>>> True
+
+print(saldo != saque)
+>>> False
+
+print(saldo > saque)
+>>> False
+
+print(saldo >= saque)
+>>> True
+
+print(saldo < saque)
+>>> False
+
+print(saldo <= saque)
+>>> True 
+
+Operadores de Atribuição
+    São operadores utilizados para definir o valor inicial ou sobrescrever o valor de uma variável.
+
+Atribuição Simples
+saldo = 500
+print(saldo)
+>>> 500
+
+Atribuição com adição
+saldo = 500
+saldo += 200
+print(saldo)
+>>> 700
+
+Atribuição com subtração
+saldo = 500
+saldo -= 100
+print(saldo)
+>>> 400
+
+Atribuição com Multiplicação
+saldo = 500
+saldo *= 2
+print(saldo) 
+>>> 1000
+
+Atribuição com Divisão
+saldo = 500
+saldo /= 5
+print(saldo)
+>>> 100.0
+
+saldo = 500
+saldo //=5
+print(saldo)
+>>> 100
+
+Atribuição com Módulo (Divisão)
+saldo = 500
+saldo %= 480
+print(saldo)
+>>> 20 
+
+Atribuição com Exponenciação
+saldo = 8-
+saldo **= 2
+print(saldo)
+>>> 6400
+
+Operadores Lógicos
+    São operadores utilizados em conjunto com os operadores de comparação, para montar uma expressão lógica. Quando um operador de comparação é utilizado, o resultado retornado é um booleano, dessa forma podemos combinar operadores de comparação com os operadores lógicos, por exemplo: 
+
+operador_comparacao + operador_logico + operador_comparacao + ...
+
+saldo = 1000 saque = 200 limite = 100
+saldo >= saque
+>>> True
+
+saque <= limite
+>>> False
+
+Operador E
+saldo = 1000
+saque = 200
+limite = 100
+
+saldo >= saque and saque <= limite
+Nota: (saldo >= saque) and (saque <= limite) 
+>>> False
+
+Operador OU
+saldo = 1000
+saque = 200
+limmite = 100 
+
+saldo >= saque or saque <= limite
+Nota: (saldo >= saque) or (saque <= limite) 
+>>> True
+
+Operador Negação
+contatos_emergencia = [] 
+not 1000 > 1500
+>>> True 
+
+not contatos_emergencia 
+>>> True
+
+not "saque 1500;" 
+>>> False 
+
+not "" 
+>>> True 
+
+    Nota: Ao afirmar uma tese, o terminal vai confirmar se essa tese está correta ou não, por exemplo: se a tese for "1000 > 1500 NÃO", o terminal confirmará que está correto, pois 1000 não é maior que 1500.
+
+O uso de Parênteses
+saldo = 1000
+saque = 250
+limite = 200
+conta_especial = True 
+
+saldo >= saque and saque <= limite or conta_especial and saldo >= saque 
+>>> True 
+
+(saldo >= saque and saque <= limite) or (conta_especial and saldo >= saque) 
+>>> True
+
+print(True and True)
+print(True and False)
+print(True or True)
+print(True or False)
+saldo = 1000
+saque = 250
+limite - 200
+conta_especial = True 
+
+saldo >= saque and saque <= limite or conta_especial and saldo >= saque 
+
+(salo >= saque and saque <= limite) or (conta_especial and salo >= saque) 
+
+>>> True
+>>> False
+>>> True
+>>> True
+
+Operadores de Identidade
+    São operadores utilizados para comparar se os dois objetos testados ocupam a mesma posição na memória. Por exemplo: 
+
+curso = "Curso de Python" nome_curso = curso saldo, limite = 200, 200
+curso is nome_curso
+>>> True (Sim, o curso se chama "nome_curso") 
+
+curso is not nome_curso
+>>> False (Não, curso é "nome_curso" sim.)
+
+saldo is limite 
+>>> True
+
+saldo = 1000
+limite = 500 
+print(saldo is limite) print(saldo is not limite)
+>>> True
+>>> False 
+
+Operadores de associação
+    São operadores utilizados para verificar se um objeto está presente em uma sequência. Por exemplo: >>> 
+curso = "Curso de Python"
+frutas = ["laranja", "uva", "limão"]
+saques = [1500, 100] 
+"Python" in curso
+>>> True 
+
+"maçã" not in frutas 
+>>> True 
+
+200 in saques 
+>>> False 
+
+frutas = ["limao", "uva"]
+print("laranja" in frutas) 
+>>> False 
+
+frutas = ["limao", "uva", "laranja"] 
+print("laranja" in frutas) 
+>>> True
+
+print("limao" not in frutas)
+>>> False 
+
+5.0 Estruturas condicionais e de repetição 
+
+Indentação e blocos 
+    Identar código é uma forma de manter o código e manutenível. Através dela o interpretador consegue determinar onde um bloco de comando inicia e onde ele termina. 
+As linguagens de programação costumam utilizar caracteres ou palavras reservadas para terminar o início e o fim de um bloco de comando. Bloco em Java utiliza chaves e Bloco em Python utiliza espaços (a cada novo bloco adicionamos 4 novos espaços em branco). Por Exemplo: 
+
+def sacar(self, valor: float) -> None; #início do bloco do método
+NOTA: "def" é a palavra-chave usada para definir (criar) uma função.
+if self.saldo <= valor # início do bloco do if
+    self.saldo -= valor 
+# fim do bloco do if
+fim do bloco do método 
+
+def sacar(valor): saldo = 500 
+if saldo >= valor: 
+    print("valor sacado!") 
+    print("retire o seu dinheiro na boca do caixa.") 
+print("Obrigado por ser nosso cliente, tenha um bom dia!") 
+def depositar(valor) saldo = 500 
+saldo += valor 
+sacar(1000) 
+
+Estruturas condicionais
+    If aninhado: Podemos criar estruturas condicionais aninhadas, para isso basta adicionar estruturas if/elif/else dentro do bloco de código de estruturas if/elif/else. Ele é uma estrutura de programação que coloca uma declaração condicional (if) dentro de outra, permitindo que um teste seja executado apenas se uma condição anterior for verdadeira. Essa técnica é usada para criar uma hierarquia de decisões, onde o código dentro do segundo if só é executado se ambas as condições (a externa e a interna) forem atendidas. Por exemplo: 
+
+if conta_normal; if saldo <= saque; print("Saque realizado com sucesso!") elif saque <= (saldo + cheque_especial): print("Saque realizado com uso do cheque especial!") elif conta_universitaria; if saldo <= saque; print("Saque realizado com sucesso!") else: print("Saldo insuficiente!") 
+
+O IF TERNÁRIO permite escrever uma condição em uma única linha. Ele é composto por três partes: 1.É o retorno caso a expressão retorne verdadeiro, 2.É a expressão lógica, 3.É o retorno caso a expressão não seja atendida. 
+O operador TERNÁRIO é uma forma concisa de escrever um condicional IF-ELSE em uma única linha de código, usado para simplificar a lógica e torná-la mais legível. Ele recebe esse nome porque possui três partes: a condição, o valor a ser retornado se a condição for verdadeira e o valor a ser retornado se for falsa. Sua sintaxe geralmente é (condição) ? valor_se_verdadeiro : valor_se_falso 
+  
+Estruturas de Repetição
+    O que são estruturas de repetição? São estruturas utilizadas para repetir um trecho de código um determinado número de vezes. Esse número pode ser conhecido previamente ou determinado através de uma expressão lógica. 
+
+Exemplo sem repetição
+    Receba um número do teclado e exiba os 2 números seguintes 
+a = int(input("Informe um número inteiro: ")) print(a) 
+a += 1 print(a)
+a += 1 print(a)
+
+Exemplo com repetição 
+    Receba um número do teclado e exiba os 2 números seguintes 
+a = int(input("Informe um número inteiro: ")) print(a) 
+repita 2 vezes: a += 1 print(a) 
+
+    Comando for e a função built-in range O comando for é usado para percorrer um objeto iterável. Faz sentido usar FOR quando sabemos o número exato de vezes que nosso bloco de código deve ser executado, ou quando queremos percorrer um objeto iterável. Por exemplo: 
+
+Comando for
+texto = input("Informe um texto: ")
+VOGAIS = "AEIOU" 
+
+for letra in texto:
+    if letra.upper() in VOGAIS:
+        print(letra, end="") 
+
+print() # adiciona uma quebra de linha 
+
+Comando for/else
+# texto = input("Informe um texto: ")
+texto = ""
+VOGAIS = "AEIOU" 
+
+for letra in texto:
+    if letra.upper() in VOGAIS:
+        print(letra, end="") 
+else:
+    print() #Adiciona uma quebra de linha
+    print("Executa no final do laço")
+
+Função Range
+
+    Range é uma função built-in (é uma função que já vem pré-instalada e disponível para uso imediato em uma linguagem de programação, ex: print(), input(), type(), etc) do Pyhton, ela é usada para produzir uma sequência de números inteiros a partir de um início (inclusivo) para um fim (exclusivo). Se usarmos range(i,j) será produzido:
+i, i+1, i+2, i+3, ..., j-1
+
+    Ela recebe 3 argumentos: stop (obrigatório), start (opcional) e step (opcional).
+
+# range(stop) -> range object
+# range(start, stop[, step]) -> range object
+
+No Terminal
+python
+range(4)
+>>> range(0, 4)
+list(range(4))
+>>> [0, 1, 2, 3]
+
+Utilizando Range com For
+for numero in range(0, 11):
+    print(numero, end=" ")
+
+>>> 0 1 2 3 4 5 6 7 8 9 10
+
+
+
+# exibindo a tabuada do 5
+for numero in range(0, 51, 5)
+    print(numero, end=" ")
+
+>>> 0 5 10 15 20 25 30 35 40 45 50
+
+
+
+No Terminal
+# texto = input("Informe um texto:")
+texto = ""
+VOGAIS = "AEIOU"
+
+
+for letra in texto:
+    if letra.upper() in VOGAIS
+        print(letra, end-"")
+else:
+    print() # aiciona uma quebra de linha
+
+
+for numero in range(0, 51, 5);
+    print(numero, end=" ")
+>>> 0 5 10 15 20 25 30 35 40 45 50
+
+# Exemplo utilizando a função built-in range
+for numero in range(0, 51, 5):
+    print(numero, end=" ")
+
+
+
+
+
+Comando While
+
+    O comando while é usado para repetir um bloco de código várias vezes. Faz sentido usar while quando não sabemos o número exato de vezes que nosso bloco de código deve ser executado. Por exemplo:
+
+opcao = -1
+
+while opcao != 0:
+    opcao = int(input("[1] Sacar \n[2] Extrato \n[0] Sair \n: "))
+    if opcao == 1:
+        print("Sacando ...")
+    elif opcao == 2:
+        print("Exibindo o extrato ...")
+
+
+while/else
+opcao = -1
+
+while opcao != 0:
+    opcao = int(input("[1] Sacar \n[2] Extrato \n[0] Sair \n: "))
+
+    if opcao == 1:
+        print("Sacando ...")
+    elif opcao == 2:
+        print("Exibindo o extrato ...")
+else:
+    print("Obrigado por usar nosso sistema bancário, até logo!")
+
+
+
+
+Exemplo no VSCode
+while 1 == 1:
+    numero = int(input("Informe um número: "))
+
+    if numero == 10:
+        break
+
+    print(numero)
+
+
+for numero in range(100):
+
+    if numero == 12:
+        break
+
+    print(numero, end=" ")
+
+
+
+EXPLICAÇÃO DO CÓDIGO
+    while 1 == 1: Isso é o mesmo que while True (um loop infinito), pois 1 == 1 sempre é verdadeiro
+    número = int(input(...)): O programa pede para o usuário digitar um número e converte para inteiro
+    if numero == 10:: Verifica se o número digitado é 10
+    break: Se for 10, o break encerra o loop imediatamente.
+    print(numero): Se o número não for 10, ele é impresso na tela.
+
+
+
+
+String e Fatiamento
+    A classe String do Python é famosa por ser rica em métodos e possuir uma interface muito fácil de trabalhar. Em algumas linguagens manipular sequências de caracteres não é um trabalho trivial, porém, em Pythom esse trabalho é muito simples.
+
+Maiúscula, miinúscula e título
+Exemplo 1:
+curso = "pYthHon"
+
+print(curso.upper())
+>>> PYTHON
+
+print(curso.lower())
+>>> python
+
+print(curso.title())
+>>> Python
+
+Exemplo 2:
+curso = "   Python "
+
+print(curso.strip())
+>>> "Python"
+
+print(curso.lstrip())
+>>> "Python "
+
+print(curso.rstrip())
+>>> "   Python"
+
+
+Junções e centralização
+Exemplo 1:
+curso = "Python"
+
+print(curso.center(10, "#"))
+>>> "##Python##"
+
+print(".".join(curso))
+>>> "P.y.t.h.o.n"
+
+
+----------Exemplo no VSCode 1----------
+nome = "Guilherme"
+
+
+print(nome.upper())
+print(nome.lower())
+print(nome.title())
+
+
+----------Exemplo no VSCode 2----------
+texto = " Olá mundo!    "
+
+print(texto + "-")
+print(texto.strip() + ".")
+print(texto.rstrip() + ".")
+print(texto.lstrip() + ".")
+
+----------Exemplo no VSCode 3----------
+menu = "Python"
+
+print("####" + menu + "####")
+print(menu.center(14))
+print(menu.center(14, "#"))
+print("-".join(menu))
+
+----------Exemplo no VSCode 4----------
+for letra in menu:
+    print(letra, end:"-")
+print()
+
+print("-".join(menu))
+
+
+
+
+Interpolação de Variáveis
+    Em Python temos 3 formas de interpolar variáveis em strings, a primeira é usando o sinal %, a segunda é utilizando o método format e a última é utilizando f strings. A primeira não é atualmente recomendada e seu uso em Python 3 é raro, por esse motivo iremos focar nas 2 últimas.
+
+Old Style %
+nome = "Guilherme"
+idade = 28
+profissao = "Programador"
+linguagem = "Python"
+
+print("Olá, me chamo %s. Eu tenho %d anos de idade, trabalho como %s e estou matriculado n curso de %s." % (nome, idade, profissao, linguagem))
+
+>>> OLá, me chamo Guilherme. Eu tenho 28 anos de idade, trabalho como Programador e estou matriculado no curso de Python.
+
+Método format
+nome = "Guilherme"
+idade = 28
+profissao = "Programador"
+linguagem = "Python"
+
+print("Olá, me chamo {}. Eu tenho {] anos de idade, trabalho como {} e estou matriculado no curso de {}.".format(nome, idade, profissao, linguagem))
+
+print("Olá, me chamo {3}. Eu tenho {2} anos de idade, trabalho como {1} e estou matriculado no curso de {0}."formar(linguagem, profisssao, idade, nome))
+
+
+
+
+print("Olá, me chamo {nome}. Eu tenho {idade} anos de idade, trabalho como {profissão} e estou matriculado no curso de {linguagem}.".format(nome=nome, idade=idade, profissao=profissao,linguagem=linguagem))
+
+print("Olá, me chamo {nome}. Eu tenho {idade} anos de idade, trabalho como {profissao} e estou matriculado no curso de {linguagem}.";format(**pessoa))
+
+>>> Olá, me chamo Guilherme. Eu tenho 28 anos de idade, trabalho como Programador e estou matriculado no curso de Python.
+
+
+
+
+f-string
+nome = "Guilherme"
+idade = 28
+profissao = "Programador"
+linguagem = "Python"
+
+print(f"Olá, me chamo {nome}. Eu tenho {idade} anos de idade, trabalho como {profissao} e estou matriculado no curso de {linguagem}.")
+
+>>> Olá, me chamo Guilherme. Eu tenho 28 anos de idade, trabalho como Programador e utilizo estou matriculado no curso de Python.
+
+
+
+Formatar strings com f-string
+PI = 3.14159
+
+print(f"Valor de PI: {PI:2.f}")
+>>> "Valor de PI: 3.14"
+
+print(f"Valor de PI: {PI:10.2f}")
+>>> "Valor de PI:       3.14"
+
+
+
+
+Exemplo no VSCode
+nome = "Guilherme"
+idade = 28
+profissao = "Programador"
+linguagem = "Python"
+dados= {"nome": "Guilherme", "idade": 28}
+
+print("Nome: %s Idade: %d" %(nome, idade))
+print("Nome: {} Idade: {}".format(nome, idade))
+print("Nome: {1} Idade: {0}".format(idade, nome))
+print("Nome: {nome} Idade: {idade}".format(nome=nome, idade=idade))
+print("Nome: {nome} Idade: {idade}".format(**dados))
+
+
+Fatiamento de strings
+    Fatiamento de strings é uma técnica utilizada para retornar substrings (partes da string original), informando início (start), fim (stop) e passo (step): [start: stop[, step]]. Por exemplo:
+
+nome = "Guilherme Arthur de Carvalho"
+
+print(nome[0])
+>>> "G"
+
+print(nome[:9])
+>>> Guilherme
+
+print(nome[10:])
+>>> "Arthur de Carvalho"
+
+print(nome[10:16])
+>>> "Arthur"
+
+print(nome[10:16:2])
+>>> "Atu"
+
+print(nome[:])
+>>> "Guilherme Arthur de Carvalho"
+
+print(nome[::-1])
+>>> "ohlavraC ed ruhtrA emrehliuG"
+
+
+
+String de Múltiplas Linhas (Strings Triplas)
+    Strings de múltiplas linhas são definidas informando 3 aspas simples ou duplas durante a atribuição. Elas podem ocupar várias linhas do código, e todos os espaços em branco são incluídos na string final.
+
+Exemplo 1
+nome = "Guilherme"
+
+mensagem = f"""
+Olá meu nome é {nome},
+Eu estou aprendendo Python
+"""
+print(mensagem)
+>>>
+
+Olá meu nome é Guilherme,
+Eu estou aprendendo Python
+
+
+
+
+Exemplo 2
+nome = "Guilherme"
+
+mensagem = f'''
+    Olá meu nome é {nome},
+Eu estou aprendendo Python.
+        Essa mensagem tem diferentes recuos.
+'''
+print(mensagem)
+>>>
+
+    Olá meu nome é Guilherme,
+Eu estou aprendendo Python.
+        Essa mensagem tem diferentes recuos.
+
+
+
+
+Exemplo 3
+print(
+    """
+    ============== MENU ==============
+    1 - Depositar
+    2 - Sacar
+    0 - Sair
+
+    ==================================
+
+            Obrigado por usar nosso sistema!!!!
+"""
+)
+
+menu = "============== MENU =============="
+menu += "\n"
+menu += "1 - Depositar\n"
+
+print(menu)
+
+>>>
+
+    ============== MENU ==============
+    1 - Depositar
+    2 - Sacar
+    0 - Sair
+
+    ==================================
+
+            Obrigado por usar nosso sistema!!!!
+
+============== MENU ==============
+
+1 - Depositar
+
+
+
+
+----------------------------
+Github do Curso
+https://github.com/digitalinnovationone/trilha-python-dio
+
+
+Como Clonar Arquivos do GitHub para o VSCode
+
+1. No Github, clique no botão verde "Code"
+2. Copie o link HTTPS
+3. Vá no Terminal do VSCode
+4. Entre na sua pasta utilizando o código "cd /*"
+5. Digite "git clone + {link}"
+6. Para acessar os arquivos(ou pasta de arquivos), escreva git checkout + {nome do arquivo}
+7. Digite "ls" para listar todos os arquivos dentro dele
+
+
+
+Criando Listas
+    Listas em Python podem armazenas de maneira sequencial qualquer tipo de objeto. Podemos criar listas utilizando o construtor list, a função range ou colocando valores separados por vírgula dentro de colchetes. Listas são objetos mutáveis, portanto podemos alterar seus valores após a crianção.
+
+
+Exemplo 1
+frutas = ["laranja", "maca", "uva"]
+
+frutas = []
+
+letras = list("python")
+
+numeros = list(range(10))
+
+carro = ["Ferrari", "F8", 4200000, 2020, 2900, "São Paulo", True]
+
+
+Acesso Direto
+    A lista é uma sequência, portanto podemos acessar seus dados utilizando índices. Contamos o índice de determinada sequência a partir do zero.
+
+Exemplo
+frutas = ["maçã", "laranja", "uva", "pera"]
+frutas[0] # maçã
+frutas[2] # uva
+
+
+índices Negativos
+    Sequências suportam indexação negativa. A contagem começa em -1. Por exemplo:
+
+frutas = ["maçã", "laranja", "uva", "pera"]
+frutas[-1] # pera
+frutas[-3] # laranja
+
+
+
+Listas aninhadas
+    Listas podem armazenas todos os tipos de objetos Python, portanto podemos ter listas que armazenam outras listas. Com isso podemos criar estruturas bidimensionais (tabelas), e acessar informando os índices de linha e coluna. Por exemplo:
+
+matriz = [
+    [1, "a", 2],
+    ["b", 3, 4],
+    [6, 5, "c"]
+]
+
+matriz[0] # [1, "a", 2]
+matriz[0][0] # 1
+matriz[0][-1] # 2
+matriz[-1][-1] # "c"
+
+
+
+Fatiamento
+    Além de acessar elementos diretamente, podemos extrair um conjunto de valores de uma sequência. Para isso basta passar o índice inicial e/ou final para acessar o conjunto. Podemos ainda informar quantas posições o cursos deve "pular" no acesso. Por exemplo:
+
+lista = ["p", "y", "t", "h", "o", "n"]
+
+lista[2:] # ["t", "h", "o", "n"]
+lista[:2] # ["p", "y"]
+lista[1:3] # ["y", "t"]
+lista[0:3:2] # ["p", "t"]
+lista[::] # ["p", "y". "t". "h", "o", "n"]
+lista[::-1] # ["n", "o", "h", "t", "y". "p"]
+
+
+Iterar listas
+    A forma mais comum para percorrer os dados de uma lista é utilizando o comando for. Por exemplo:
+
+carros = ["gol", "celta", "palio"]
+
+for carro in carros:
+    print(carro)
+
+
+
+
+Função enumerante
+    Às vezes é necessário saber qual o índice do objeto dentro do laço for. Para isso podemos usar a função enumerante. Por exemplo:
+
+carros = ["gol", "celta", "palio"]
+
+for indice, carro in enumerate(carros):
+    print(f"{indice}: {carro}")
+
+
+
+Compreensão de listas
+    A compreensão de lista oferece uma sintaxe mais curta quando você deseja: criar uma nova lista com base nos valores de uma lista existente (filtro) ou gerar uma nova lista aplicando alguma modifciação nos elementos e uma lista existente.
+
+Filtro versão 1
+numeros = [1, 30, 21, 2, 9, 65, 34]
+pares = []
+
+for numero in numeros:
+    if numero % 2 == 0:
+        pares.append(numero)
+
+
+Filtro versão 2
+numeros = [1, 30, 21, 2, 9, 65, 34]
+pares = [numero for numero in numeros if numero% 2 == 0]
+
+
+
+Modificando valores versão 1
+numeros = [1, 30, 21, 2, 9, 65, 34]
+quadrado = []
+
+for numero in numeros:
+    quadrado.append(numero ** 2)
+
+
+Modificando valores versão 2
+numeros = [1, 30, 21, 2, 9, 65, 34]
+quadrado = [numero ** 2 for numero in numeros]
+
+
+
+Métodos da classe list
+
+
+
+------[]. append------
+lista = []
+
+lista.append(1)
+lista.append("Python")
+lista.append([40, 30, 20])
+
+print(lista) # [1, "Python", [40, 30, 20]]
+
+
+
+
+------O [].clear------
+lista = [1, "Python", [40, 30, 20]]
+
+print(lista) # [1, "Python", [40, 30, 20]]
+
+lista.clear()
+
+print(lista) # []
+
+
+------[].copy------
+lista = [1, "Python", [40, 30, 20]]
+
+lista.copy()
+
+print(lista) # [1, "Python", [40, 30, 20]]
+
+
+
+------[].count------
+cores = ["vermelho", "azul", "verde", "azul"]
+
+cores.count("vermelho") # 1
+cores.count("azul") # 2
+cores.count("verde") # 1
+
+
+------[].extend------
+linguagens = ["python", "js", "c"]
+
+print(linguagens) # ["python", "js", "c"]
+
+linguagens.extend(["java", "csharp"])
+
+print(linguagens) # ["python", "js", "c", "java", "csharp"]
+
+
+
+------[].index------(procura um elemento na lista e mostra a posição/índice dele.)
+
+
+linguagens = ["python", "js", "c", "java", "csharp"]
+
+linguagens.index("java") # 3
+linguagens.index("python") # 0
+
+
+
+------[].pop------
+linguagens = ["python", "js", "c", "java", "csharp"]
+
+linguagens.pop() # csharp
+linguagens.pop() # java
+linguagens.pop() # c
+linguagens.pop(0) # python
+
+
+------[].remove------ (remove elementos de uma lista)
+linguagens = ["python", "js", "c", "java", "csharp"]
+
+linguagens.remove("c")
+
+print(linguagens) # ["python", "js", "java", csharp"]
+
+
+
+------[].reverse------
+linguagens = ["python", "js", "c", "java", "csharp"]
+
+linguagens.reverse()
+
+print(linguagens) # ["csharp", "java", "c", "js", "python"]
+
+
+------[].sort------
+linguagens = ["python", "js", "c", "java", "csharp"]
+linguagens.sort() # ["c", "csharp", "java", "js", "python"]
+
+linguagens = ["python", "js", "c", "java", "csharp"]
+linguagens.sort(reverse=True) # ["python", "js", "java", "csharp", "c"]
+
+linguagens = ["python", "js", "c", "java", "csharp"]
+linguagens.sort(key=lambda x: len(x)) # ["c", "js", "java", "python", "csharp"]
+
+linguagens = ["python", "js", "c", "java", "csharp"]
+linguagens.sort(key=lambda x: len(x), reverse=True) # ["python", "csharp", "java", "js", "c"]
+
+
+------len------
+linguagens = ["python", "js", "c", "java", "csharp"]
+
+len(linguagens) # 5
+
+
+
+------sorted------
+linguagens = ["python", "js", "c", "java", "csharp"]
+
+sorted(linguagens, key=lambda x: len(x)) # ["c", "js", "java", "python", "csharp"]
+
+sorted(linguagens, key=lambda x: len(x), reverse=True) # ["python", "csharp", "java", "js", "c"]
+
+
+
+
+
+
+Tuplas
+Criando tuplas
+    Tuplas são estruturas de dados muito parecidas com as listas, a principal diferença é que tuplas são imutáveis enquanto listas são mutáveis. Podemos criar tuplas através da classe tuple, ou colocando valores separados por vírgula de parenteses. Por exemplo:
+
+frutas = ("laranja", "pera", "uva",)
+
+letras = tuple("python")
+
+numeros = tuple([1, 2, 3, 4])
+
+pais = ("Brasil",)
+
+
+
+Acesso direto
+    A tupla é uma sequência, portanto podemos acessar seus dados utilizando índices. Contamos o índice de determinada sequência a partir do zero. Por exemplo:
+
+frutas = ("maçã", "laranja", "uva", "pera",)
+frutas[0] # maçã
+frutas[2] # uva
+frutas[-1] # pera
+frutas[-3] # laranja
+
+
+Tuplas aninhadas
+    Tuplas podem armazenar todos os tipos de objetos Python, portanto podemos ter tuplas que armazenam outras tuplas. Com isso podemos criar estruturas bidimensionais (tabelas), e acessar informando os índices de linha e coluna. Por exemplo:
+
+matriz = (
+    (1, "a", 2)
+    ("b", 3, 4)
+    (6, 5, "c")
+)
+
+matriz[0] # (1, "a", 2)
+matriz[0][0] # 1
+matriz[0][-1] # 2
+matriz[-1][-1] # "c"
+
+
+
+
+Fatiamento
+    Além de acessar elementos diretamente, podemos extrair um conjunto de valores de uma sequência. Parra isso basta passar o índice inicial e/ou final para acessar o conjunto. Podemos anda informar quanta posições o cursor deve "pular" no acesso. Por exemplo:
+
+tupla = ("p", "y", "t", "h", "o", "n",)
+
+tupla[2:] # ("t", "h", "o", "n")
+tupla[:2] # ("p", "y")
+tupla[1:3] # ("y", "t")
+tupla[0:3:2] # ("p", "t")
+tupla[::] # ("p", "y", "t", "h", "o", "n")
+tupla[::-1] # ("n", "o", "h", "t", "y", "p")
+
+
+Exemplo 1
+carros = ("gol", "celta", "palio",)
+
+for carro in carros:
+    print(carro)
+
+
+
+Exemplo 2
+carros = ("gol", "celta", "palio",)
+
+for indice, carro in enumerate(carros):
+    print(f"{indice}: {carro}")
+
+
+
+
+Métodos da classe tuple
+------().count------
+cores = ("vermelho", "azul", "verde", "azul",)
+
+cores.count("vermelho") # 1
+cores.count("azul") # 2
+cores.count("verde") # 1
+
+
+------(.index)------
+linguagens = ("python", "js", "c", "java", "csharp",)
+
+linguagens.index("java") # 3
+linguagens.index("python") # 0
+
+
+------len------
+linguagens = ("python", "js", "c", "java", "csharp",)
+
+len(linguagens) # 5
+
+
+
+
+
+
+Dicionários: Criação e acesso aos dados
+Criando dicionários
+    Um dicionário é um conjunto não-ordenado de pares chave: valor, onde as chaves são únicas em uma dada instância do dicionário. Dicionários são delimitados por chaves: {}, e contém uma lista de pares chave: valor separada por vírgulas. Por exemplo:
+
+pessoa = {"nome": "Guilherme", "idade": 28}
+
+pessoa = dict(nome="Guilherme", idade=28)
+
+pessoa["telefone"] = "3333-1234" # {"nome": "Guilherme", "idade": 28, "telefone": "3333-1234"}
+
+
+
+Acesso aos dados
+    Os dados são acessados e modificados através da chave.
+
+
+
+
+Exemplo 1
+dados = {"nome": "Guilherme", "idade": 28, "telefone": "3333-1234"}
+
+dados["nome"] # "Guilherme"
+dados["idade"] # 28
+dados["telefone"] # "3333-1234"
+
+dados["nome"] = "Maria"
+dados["idade"] = 18
+dados["telefone"] = "9988-1781"
+
+dados # {"nome": "Maria", "idade": 18, "telefone": "9988-1781"}
+
+
+
+Exemplo 2
+pessoa = {"nome": "Guilherme", "idade": 28}
+
+pessoa = dict(nome="Guilherme", idade=28)
+
+pessoa["telefone"] = "3333=1234" # {"nome": "Guilherme", "idade": 28, "telefone": "3333-1234"}
+
+
+
+Exemplo 3
+
+dados = {"nome": "Guilherme", "idade": 28, "telefone": "3333-1234"}
+
+dados["nome"] # "Guilherme"
+dados["idade"] # 28
+dados["telefone"] # "3333-1234"
+
+dados["nome"] = "Maria"
+dados["idade"] = 18
+dados["telefone"] = "9988-1781"
+
+dados # {"nome": "Maria", "idade": 18, "telefone": "9988-1781"}
+
+
+
+
+Dicionários aninhados
+    Dicionários podem armazenar qualquer tipo de objeto Python como valor, desde que a chave para esse valor seja um objeto imutável como (strings e números).
+
+
+
+Exemplo 1
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"},
+    "giovanna@gmail.com": {"nome": "Giovanna", "telefone": "3443-2121"},
+    "chappie@gmail.com": {"nome": "Chappie", "telefone": "3344-9871"},
+    "melaine@gmail.com": {"nome": "Melaine", "telefone": "3333-7766"},
+}
+
+contatos["giovanna@gmail.com"]["telefone"] # "3443-2121"
+print(telefone)
+
+extra = contatos["melaine@gmail.com"]
+print(extra)
+
+
+
+
+Iterar dicionários
+    A forma mais comu para percorrer os dados de um dicionário é utilizando o comando for.
+
+
+
+Exemplo 1
+for chave in contatos:
+    print(chave, contatos[chave])
+
+for chave, valor in contatos.itens():
+    print(chave, valor)
+
+# guilherme@gmail.com {'nome': 'Guilherme', 'telefone': '3333-2221'}
+# giovanna@gmail.com {'nome': 'Giovanna', 'telefone': '3443-2121'}
+# chappie@gmail.com {'nome': 'Chappie', 'telefone': '3344-9871'}
+# melaine@gmail.com {'nome': 'Melaine', 'telefone': '3333-7766'}
+
+
+
+
+Como alterar um valor
+pessoa = {"nome": "Guilherme", "idade": 28}
+print(pessoa)
+
+pessoa = dict(nome="Guilherme", idade=28)
+print(pessoa)
+
+pessoa["telefone"] = "3333-1234" # {"nome": "Guilherme", "idade": 28, "telefone": "3333-1234"}
+print(pessoa)
+
+pessoa["nome"] = "Maria"
+print(pessoa)
+
+
+
+
+Métodos da classe dict
+------{}.clear------ (apaga todos os valores do dicionário)
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"},
+    "giovanna@gmail.com": {"nome": "Giovanna","telefone": "3443-2121"},
+    "chappie@gmail.com": {"nome": "Chappie", "telefone": "3344-9871"},
+    "melaine@gmail.com": {"nome: "Melaine", telefone: "3333-7766"}
+}
+
+contatos.clear()
+contatos # {}
+
+
+------{}.copy------ (tira uma cópia do nosso dicionário)
+contatos = {
+    "guilherme@gmail.com": {"nome: "Guilherme", "telefone": "3333-2221"}
+}
+
+copia = contatos.copy()
+copia["guilherme@gmail.com"] = {"nome", "Gui"}
+
+contatos["guilherme@gmail.com"] # {"nome": "Guilherme", "telefone": "3333-2221"}
+copia["guilherme@gmail.com"] # {"nome": "Gui"}
+
+
+
+------{}.fromkeys------(cria chaves para você)
+dict.fromkeys(["nome", "telefone"]) # {"nome": None, "telefone": None} # criar chaves para seu dicionário
+
+dict.fromkeys(["nome", "telefone"], "vazio") # {"nome": "vazio", "telefone": "vazio"} # criar um conjunto de chaves e colocar um padrão nela
+
+
+------{}.get------(uma segunda forma de acessar valores no dicionário)
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"}
+}
+
+contatos["chave"] # KeyError
+
+contatos.get("chave") # None
+contatos.get("chave", {}) # {}
+contatos.get("guilherme@gmail.com", {}) # {"guilherme@gmail.com": {"nome" "Guilherme", telefone": 3333-2221"}
+
+
+
+
+------{}.pop------
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"}
+}
+
+contatos.pop("guilherme@gmail.com") # {'nome':'Guilherme', 'telefone': '3333-2221'}
+contatos.pop("guilherme@gmail.com", {}) # {}
+
+
+------{}.popitem------
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme, "telefone": "3333-2221"}
+}
+
+contatos.popitem() # ('guilherme@gmail.com', {'nome': 'Guilherme', 'telefone': '3333-2221'})
+contatos.popitem() # KeyError (Caso não houver mais chaves)
+
+
+------{}.setdefault------
+contato = {'nome': 'Guilherme', 'telefone': '3333-2221'}
+
+contato.setdefault("nome", "Giovanna") # "Guilherme"
+contato # {'nome': 'Guilherme', 'telefone': '3333-2221'}
+
+contato.setdefault("idade", 28) # 28
+contato # {'nome': 'Guilherme', 'telefone': '3333-2221', 'idade': 28}
+
+
+------{}.update------(atualiza nosso dicionário com outro dicionário)
+
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"}
+}
+
+contatos.update({"guilherme@gmail.com": {"nome": "Gui"}})
+contatos # {'guilherme@gmail.com': {'nome': 'Gui'}}
+
+contatos.update({"giovanna@gmail.com":{nome":" "Giovanna",  "telefone": "3322-8181"}})
+contatos # {'guilherme@gmail.ccom': {'nome': 'Gui'}, 'giovanna@gmail.com': {'nome': 'Giovanna', 'telefone': '3322-8181'}}
+
+
+------{}.values------
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"},
+    "giovanna@gmail.com": {"nome": "Giovanna", "telefone": "3443-2121"},
+    "chappie@gmail.com": {"nome": "telefone: "3344-9871"},
+    "melaine@gmail.com": {"nome": "Melaine", "telefone": "3333-7766"},
+}
+
+contatos.values() # dict_value([{'nome': 'Guilherme', 'telefone': '3333-2221'}, {'nome': 'Giovanna'}, 'telefone': '3443-2121', {'nome': 'Chappie', 'telefone': '3344-9871', {'nome': 'Melaine', 'telefone': ''3333-7766'}])
+
+
+
+------in------
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"},
+    "giovanna@gmail.com": {"nome": "Giovanna", "telefone": "3443-2121"},
+    "chappie@gmail.com": {"nome": "telefone: "3344-9871"},
+    "melaine@gmail.com": {"nome": "Melaine", "telefone": "3333-7766"},
+}
+
+"guilherme@gmail.com" in contatos # True
+"megui@gmail.com" in contatos # False
+"idade" in contatos["guilherme@gmail.com"] # False
+"idade" in contatos["giovanna@gmail.com"] # True
+
+
+Exemplo no VSCode:
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"},
+    "giovanna@gmail.com": {"nome": "Giovanna", "telefone": "3443-2121"},
+    "chappie@gmail.com": {"nome": "telefone: "3344-9871"},
+    "melaine@gmail.com": {"nome": "Melaine", "telefone": "3333-7766"},
+}
+
+resultado = "guilherme@gmail.com" in contatos # True
+print(resultado)
+
+resultado = "megui@gmail.com" in contatos # False
+print(resultado)
+
+resultado = "idade" in contatos["guilherme@gmail.com"] # False
+print(resultado)
+
+resultado = "telefone" in contatos["giovanna@gmail.com"] # True
+print(resultado)
+
+
+
+------del------
+contatos = {
+    "guilherme@gmail.com": {"nome": "Guilherme", "telefone": "3333-2221"},
+    "giovanna@gmail.com": {"nome": "Giovanna", "telefone": "3443-2121"},
+    "chappie@gmail.com": {"nome": "telefone: "3344-9871"},
+    "melaine@gmail.com": {"nome": "Melaine", "telefone": "3333-7766"},
+}
+
+del contatos["guilherme@gmail.com"]["telefone"]
+del contatos["chappie@gmail.com"]
+
+contatos # {'guilherme@gmail.com': {'nome': 'Guilherme'}, 'giovanna@gmail.com': {'nome': 'Giovanna', 'telefone': '3443-2121'}, 'melaine@gmail.com': {'nome': 'Melaine', 'telefone': '3333-7766'}}
+
+
+
+
+Versionamento de Código com Git e Github
+    é o processo de rastrear e gerenciar as alterações feitas em arquivos de um projeto ao longo do tempo, usando ferramentas como o Git, para permitir que equipes colaborem, voltem a versões anteriores, identifiquem quem fez mudanças e mantenham um histórico organizado do software, prevenindo perdas e conflitos. É essencial para o desenvolvimento moderno, funcionando como um "histórico de alterações" detalhado e colaborativo.
+
+
+Sistemas de Controle de Versão
+    Controlam as versões de um arquivo ao longo do tempo: Registra o histórico de atualizações de um arquivo, Gerencia quais foram as alterações, a data, autor, etc; Organização, controle e segurança.
+
+
+Tipos de Sistemas de Controle de Versão
+    Dentre os Sistemas de Controle De Versão (VCS), temos: VCS Centralizado (CVCS) ex: CVS, Subversion, VCS Distribuído (DVCS) ex: Git, Mercurial.
+
+
+VCS Centralizado (CVCS)
+    Servidor Central (Banco de Versões: Versão 3, Versão 2, Versão 1) -> Arquivo (Banco de Versões: Versão 3, Versão 2, Versão 1)
+
+VCS Distribuído (DVCS)
+    Clona o repositório completo, o que inclui o histórico de versões: Cada clone é como um backup; possibilita um fluxo de trabalho flexível, Possibilidade de trabalhar sem conexão à rede.
+
+O que é Git?
+    Git é um sistema de controle de versão (VCS) distribuído, gratuito e de código aberto, que rastreia e gerencia as mudanças em arquivos e projetos, permitindo que equipes colaborem, revertam para versões anteriores e experimentem funcionalidades em ramos (branches) isolados, tudo de forma rápida e eficiente, mesmo offline, pois armazena um repositório completo localmente. Ele foca em "fotos" (snapshots) do projeto a cada commit, otimizando o armazenamento e o desempenho, sendo a ferramenta padrão para desenvolvimento de software. 
+    Sistema de Controle de Versão Distribuído: Gratuíto e Open Source (Código Aberto); Ramificações (braching) e fusões (merging) eficientes; Leve e rápido.
+    Como instalar git: https://git-scm.com/book/pt-br/v2/Come%C3%A7ando-Instalando-o-Git
+
+
+
+Breve Histórico do Git
+    2002: O projeto do núcleo (kernel) do Linux, que é open source, começa a utilizar o BitKeeper, um DVCS proprietário;
+    2005: Após conflitos com a comunidade, o BitKeeper rescinde a licença gratuíta. O que leva a Linus Torvalds, o criador do Linux, e sua equipe desenvolverem sua própria ferramenta, o Git.
+
+
+Fluxo Básico no Git
+    No Servidor, onde tem o Banco de Versões do projeto, é passado para os usuários através do git clone
+
+    git clone: clona um repositório Git existente para um novo diretório (pasta) local)
+    git commit: grava alterações no repositório
+    git pull: "puxa" as alterações do repositório remoto para o local (busca e mescla)
+    git push: "empurra" as alterações do repositório local para o remoto
+    git pull: "puxa" as alterações do repositório remoto para o local (busca e mescla)
+
+
+
+O que é GitHub?
+    Plataforma de hospedagem de código para controle de versão com Git, e colaboração. Possui comunidade ativa, é utilizada mundialmente e possui o mascote "Octocat"
+
+
+
+Breve Histórico do Github
+    2008: Desenvolvido por Chris Wanstrath, J. Hyett, Tom Preston-Werner e Scott Chacon.
+    2018: Vítima de um dos maiores ataques de DDoS (Ataque distribuído de negação de serviço); Comprado pela Microsoft Corporation por US $ 7,5 bilhões.
+
+A imagem mostra que Git não é a mesma coisa que GitHub e explica como funciona o controle de versões.
+
+Git ≠ GitHub
+
+Git é um sistema de controle de versão.
+
+GitHub é uma plataforma online que hospeda repositórios Git em um servidor.
+
+Lado esquerdo e direito: computadores dos desenvolvedores
+Cada desenvolvedor possui um repositório local (“Banco de Versões”) com diferentes versões do projeto (Versão 1, Versão 2).
+
+Centro da imagem: o servidor
+Representa o GitHub (ou GitLab, Bitbucket, etc.), que também possui um repositório Git com as versões do projeto.
+
+Setas: troca de dados
+
+O desenvolvedor envia alterações para o servidor (push).
+
+O desenvolvedor baixa alterações do servidor (pull).
+
+Ideia principal
+
+O Git funciona localmente, controlando as versões do código no computador do desenvolvedor.
+
+O GitHub serve para compartilhar, armazenar e facilitar o trabalho em equipe usando Git.
+
+👉 Resumo: você pode usar Git sem GitHub, mas o GitHub facilita colaboração, backup e trabalho em equipe.
+
+
+
+
+
+
+Para instalar o Git, baixe o instalador do site oficial (
+git-scm.com), escolha a versão para seu sistema (Windows, macOS, Linux) e siga o assistente de instalação, aceitando as configurações padrão na maioria das vezes; após, abra o terminal (ou Git Bash no Windows) e digite git --version para confirmar a instalação. 
+No Windows
+
+    Baixe: Acesse git-scm.com/download/win para baixar o instalador automaticamente, ou git-scm.com/downloads para escolher a versão.
+    Instale: Execute o instalador e clique em Next (Avançar) nas telas, mantendo as opções padrão na maioria das etapas, pois funcionam para a maioria dos usuários.
+    Verifique: Abra o Prompt de Comando (CMD) ou Git Bash e digite git --version. Se a versão for exibida, a instalação foi bem-sucedida. 
+
+No macOS
+
+    Homebrew: O método mais comum é usar o Homebrew: brew install git.
+    Xcode: Se você já tem o Xcode, o Git pode já estar instalado. Abra o terminal e digite git --version para verificar. 
+
+Este vídeo mostra como instalar o Git no macOS:
+Related video thumbnail
+57s
+GPot
+YouTube • Jan 20, 2025
+No Linux (Ubuntu/Debian)
+
+    Instale via APT: Abra o terminal e digite sudo apt update && sudo apt install git. 
+
+Após a instalação (Configuração inicial)
+No terminal, configure seu nome e e-mail (substitua pelos seus dados):
+bash
+
+git config --global user.name "Seu Nome"
+git config --global user.email "seuemail@exemplo.com"
+
+Isso é fundamental para identificar seus commits.
+
+
+
+
+Para configurar o Git, você deve
+definir seu nome e e-mail usando git config --global user.name "Seu Nome" e git config --global user.email "seuemail@exemplo.com", garantindo que correspondam ao seu perfil do GitHub, e pode verificar com git config --list. A configuração é feita no terminal (ou Git Bash), e esses comandos definem as informações globais para todos os seus repositórios. 
+Este vídeo mostra como configurar o Git passo a passo:
+Related video thumbnail
+36s
+influentech
+YouTube • Jun 6, 2022
+1. Instale o Git
+
+    Baixe e instale a versão mais recente do site oficial do Git para seu sistema operacional (Windows, macOS, Linux). 
+
+2. Abra o terminal
+
+    No Windows, use o Git Bash (instalado com o Git) ou o terminal do VS Code.
+    No macOS/Linux, use o terminal padrão. 
+
+3. Configure seu nome de usuário
+
+    Execute o comando: git config --global user.name "Seu Nome" (substitua "Seu Nome" pelo seu nome real). 
+
+Veja este exemplo de como configurar o nome de usuário:
+Related video thumbnail
+1m
+Cryswerton Silva
+YouTube • May 6, 2022
+4. Configure seu e-mail
+
+    Execute o comando: git config --global user.email "seuemail@exemplo.com" (use o mesmo e-mail do seu GitHub). 
+
+Este vídeo demonstra como configurar seu e-mail no Git:
+Related video thumbnail
+58s
+Willian Justen
+YouTube • Mar 19, 2020
+5. Verifique as configurações
+
+    Para ver se tudo foi configurado corretamente, digite: git config --list.
+    Você deverá ver user.name e user.email listados com os valores que você inseriu. 
+
+6. (Opcional) Configure um editor de texto padrão
+
+    Para definir o editor (ex: VS Code), use: git config --global core.editor "code --wait" (substitua code --wait pelo comando do seu editor). 
+
+
+
+
+A autenticação Git via token, especialmente para GitHub, substitui a senha por um
+Personal Access Token (PAT) para maior segurança, gerado nas configurações do perfil (em Developer settings > Personal access tokens), sendo usado no lugar da senha ao fazer operações como git clone, push ou pull na linha de comando. O token tem permissões específicas e prazo de validade, protegendo sua conta caso seja comprometido, e é essencial para repositórios privados, com o GitHub não aceitando mais senhas para essas operações. 
+Como gerar um Personal Access Token (PAT) no GitHub
+
+    Acesse as Configurações: Clique na sua imagem de perfil no canto superior direito do GitHub e selecione Configurações (Settings).
+    Vá para Configurações de Desenvolvedor: Na barra lateral esquerda, clique em Developer settings.
+    Crie um Token: Clique em Personal access tokens e depois em Tokens (classic) ou Fine-grained tokens, dependendo da sua necessidade.
+    Gere o Token:
+        Dê um nome descritivo para o token.
+        Defina uma data de expiração (é uma boa prática).
+        Selecione os escopos (scopes) necessários (ex: repo para acesso a repositórios).
+        Clique em Generate token.
+    Copie o Token: Copie a sequência gerada imediatamente, pois você não poderá vê-la novamente. 
+
+Como usar o token com o Git
+Quando o Git pedir sua senha no terminal, insira o nome de usuário (username) e cole o token gerado no lugar da senha. 
+
+    Exemplo ao clonar:
+    bash
+
+git clone github.com
+
+(Quando solicitado, digite seu usuário e cole o token como senha). 
+
+Por que usar tokens?
+
+    Segurança: Tokens têm permissões limitadas e expiram, diferentemente da sua senha principal.
+    Controle: Você pode revogar o acesso de um token a qualquer momento, sem mudar a senha da sua conta. 
+
+
+
+
+
+Autenticar via chave SSH significa usar um par de chaves criptográficas (pública e privada) para acessar um servidor remotamente de forma mais segura que senhas, gerando o par na sua máquina local e copiando a chave pública para o servidor, permitindo logins sem senha ou com uma frase secreta (
+passphrase) para segurança extra, usando comandos como ssh-keygen, ssh-copy-id ou ferramentas como PuTTYgen. 
+1. Geração do Par de Chaves (no seu computador)
+
+    No Linux/macOS: Abra o terminal e use ssh-keygen -t rsa -b 4096. Pressione Enter para o local padrão (~/.ssh/id_rsa) e, opcionalmente, defina uma frase secreta (passphrase) forte para a chave privada.
+    No Windows (com OpenSSH): Use o comando ssh-keygen -t rsa -b 4096 no PowerShell ou Prompt de Comando.
+    Com PuTTY (Windows): Use o puttygen.exe, clique em "Generate", mova o mouse e depois salve as chaves pública e privada (.ppk). 
+
+2. Cópia da Chave Pública para o Servidor
+
+    Usando ssh-copy-id (Linux/macOS): ssh-copy-id usuario@servidor_remoto (substitua pelos seus dados). Ele pedirá sua senha do servidor uma última vez e adicionará a chave.
+    Manual (qualquer sistema): Copie o conteúdo da sua chave pública (ex: ~/.ssh/id_rsa.pub) e cole no arquivo ~/.ssh/authorized_keys no servidor. Adicione uma linha por chave. 
+
+3. Conexão (Testando)
+
+    Use ssh usuario@servidor_remoto. Se tudo estiver certo, você se conectará sem pedir senha ou pedirá a frase secreta da chave privada, não a senha do servidor. 
+
+Este vídeo mostra como usar o comando ssh-copy-id para adicionar sua chave ao servidor:
+Related video thumbnail
+1m
+Diolinux
+YouTube • Jun 11, 2023
+Pontos Importantes
+
+    Segurança: A chave privada nunca deve ser compartilhada. A frase secreta protege a chave privada caso ela caia em mãos erradas.
+    Agente SSH: Ferramentas como ssh-agent (Linux/macOS) podem gerenciar suas chaves, evitando que você digite a frase secreta repetidamente. 
+
+
+
+
+Criando e Clonando Repositórios
+    Existem duas formas de obter um repositório Git na sua máquina: 1. Transformando um diretório local que não está sob controle de versão, num repositório Git; 2. Clonando um repositório Git existente.
+
+
+
+🔹 1. Criar um repositório no GitHub (pelo site)
+
+Acesse https://github.com
+ e faça login
+
+Clique no botão ➕ (New repository)
+
+Preencha:
+
+Repository name → nome do projeto
+
+Description (opcional)
+
+Escolha Public ou Private
+
+(Opcional) marque Add a README file
+
+Clique em Create repository
+
+✅ Pronto! Seu repositório foi criado no GitHub.
+
+🔹 2. Clonar um repositório do GitHub (para seu computador)
+
+Clonar significa copiar o repositório do GitHub para sua máquina.
+
+📌 Passo a passo:
+
+No GitHub, entre no repositório
+
+Clique no botão Code
+
+Copie a URL (HTTPS ou SSH)
+
+💻 No terminal:
+git clone https://github.com/usuario/nome-do-repositorio.git
+
+
+📂 Isso criará uma pasta com o projeto no seu computador.
+
+🔹 3. Criar um repositório local (do zero)
+📌 No terminal:
+mkdir meu-projeto
+cd meu-projeto
+git init
+
+
+Isso cria um repositório Git local.
+
+🔹 4. Conectar repositório local ao GitHub
+
+Depois de criar um repositório vazio no GitHub:
+
+git remote add origin https://github.com/usuario/meu-projeto.git
+
+
+Verificar conexão:
+
+git remote -v
+
+🔹 5. Enviar arquivos para o GitHub (push)
+git add .
+git commit -m "Primeiro commit"
+git branch -M main
+git push -u origin main
+
+
+🚀 Seus arquivos agora estão no GitHub!
+
+🔹 Resumo rápido 🧠
+Ação	Comando
+Criar repo local: git init
+Clonar repo:	git clone URL
+Adicionar arquivos:	git add .
+Commit:	git commit -m "msg"
+Enviar ao GitHub:	git push
+
+
+
+
+
+
+🔹 Passo a passo para salvar alterações (localmente)
+1️⃣ Verificar o que foi alterado
+git status
+
+
+Mostra arquivos modificados, novos ou não rastreados.
+
+2️⃣ Adicionar as alterações (stage)
+
+Você diz ao Git o que será salvo.
+
+Adicionar tudo:
+
+git add .
+
+
+Adicionar um arquivo específico:
+
+git add nome_do_arquivo
+
+3️⃣ Salvar as alterações (commit)
+git commit -m "Mensagem descrevendo a alteração"
+
+
+✅ Agora as alterações estão salvas no repositório local.
+
+🔹 O que realmente acontece? 🧠
+
+✏️ Você edita arquivos → Working Directory
+
+➕ git add → Stage
+
+💾 git commit → Repositório local
+
+📌 Nada é enviado para o GitHub ainda.
+
+🔹 Exemplo completo
+git status
+git add .
+git commit -m "Corrige erro no cálculo"
+
+🔹 Dica importante ⚠️
+
+Se você fechar o computador sem dar commit, as alterações não ficam salvas no Git, apenas nos arquivos.
+O commit é o “salvar oficial” do Git.
+
+🔹 Comando extra útil
+
+Ver histórico de commits:
+
+git log
+
+
+
+
+No Git, desfazer alterações no repositório local pode significar coisas diferentes. Vou te mostrar os casos mais comuns, do mais simples ao mais “perigoso” 👇
+(⚠️ sempre aviso quando algo apaga de vez)
+
+🔹 1. Desfazer alterações em arquivos não salvas no commit
+
+(você editou, mas ainda NÃO deu git add)
+
+🔙 Voltar o arquivo ao último commit
+git restore nome_do_arquivo
+
+🔙 Voltar TODOS os arquivos
+git restore .
+
+
+⚠️ Perde todas as alterações desses arquivos.
+
+🔹 2. Desfazer arquivos que já foram para o git add
+
+(estão no stage, mas ainda não commitados)
+
+Remover do stage (sem perder o conteúdo)
+git restore --staged nome_do_arquivo
+
+
+Ou tudo:
+
+git restore --staged .
+
+
+📌 O arquivo volta para “modificado”, mas o código continua lá.
+
+🔹 3. Desfazer o último commit (SEM apagar código)
+Voltar o commit, mantendo as alterações
+git reset --soft HEAD~1
+
+
+✔️ Remove o commit
+✔️ Mantém arquivos prontos para commit
+
+🔹 4. Desfazer o último commit (APAGANDO tudo)
+
+⚠️ PERIGOSO — não tem volta fácil
+
+git reset --hard HEAD~1
+
+
+❌ Apaga o commit
+❌ Apaga todas as alterações
+
+🔹 5. Voltar o repositório exatamente como o último commit
+
+⚠️ Apaga TODAS as alterações locais
+
+git restore .
+git clean -fd
+
+
+restore . → apaga alterações em arquivos rastreados
+
+clean -fd → apaga arquivos novos (não rastreados)
+
+🔹 6. Desfazer um commit específico (sem bagunçar histórico)
+
+(opção mais segura quando já fez push)
+
+git revert HASH_DO_COMMIT
+
+
+📌 Cria um novo commit que desfaz o anterior.
+
+🧠 Resumo rápido
+Situação	Comando
+Editou e não quer salvar	git restore .
+Já deu git add	git restore --staged .
+Desfazer commit e manter código	git reset --soft HEAD~1
+Desfazer commit e apagar tudo	git reset --hard HEAD~1
+Desfazer commit com segurança	git revert
+
+
+
+
+
+Para enviar (upload) e baixar (download) alterações entre o repositório local e o repositório remoto (GitHub), você usa basicamente push e pull. Vou explicar de forma bem clara e passo a passo 👇
+
+🔹 1. Enviar alterações para o repositório remoto (git push)
+
+👉 Use quando você já fez commit no repositório local.
+
+📌 Passo a passo:
+git status          # confere se está tudo commitado
+git push origin main
+
+
+Se for a primeira vez:
+
+git push -u origin main
+
+
+📤 Isso envia seus commits para o GitHub.
+
+🔹 2. Baixar alterações do repositório remoto (git pull)
+
+👉 Use quando outra pessoa (ou você em outro PC) fez alterações no GitHub.
+
+git pull origin main
+
+
+📥 Isso:
+
+baixa as alterações
+
+mescla automaticamente com seu repositório local
+
+🔹 3. Baixar alterações SEM mesclar (git fetch)
+
+(mais seguro para ver antes de aplicar)
+
+git fetch origin
+
+
+Depois:
+
+git merge origin/main
+
+
+📌 Bom quando você quer analisar antes de misturar o código.
+
+🔹 4. Fluxo de trabalho mais comum 🧠
+git pull origin main   # atualiza antes de trabalhar
+# edita arquivos
+git add .
+git commit -m "Minha alteração"
+git push origin main   # envia para o GitHub
+
+
+✅ Esse é o fluxo padrão do dia a dia.
+
+🔹 5. Erro comum: push rejeitado ❌
+
+Mensagem:
+
+rejected (fetch first)
+
+
+🔧 Solução:
+
+git pull origin main
+# resolve conflitos (se houver)
+git push origin main
+
+🔹 6. Verificar repositório remoto
+git remote -v
+
+🧠 Resumo rápido
+Ação	Comando
+Enviar alterações	git push
+Baixar alterações	git pull
+Baixar sem mesclar	git fetch
+Ver remoto	git remote -v
+
+
+
+
+
+Trabalhando com Branches
+    De maneira simplista, uma Branch (em tradução, "Ramo"), é uma ramificação do seu projeto. É um ponteiro móvel para um commit no histórico do repositório; Quando você cria uma nova Branch a partir de outra existente, a nova se inicia apontando para o mesmo commit da Branch que estava quando foi criada.
+
+Branch
+(ramificação) é um conceito central em controle de versão (como no Git) que permite criar uma linha de desenvolvimento independente do código principal (main/master) para trabalhar em novas funcionalidades ou corrigir bugs sem afetar o projeto estável, funcionando como um "caderno de rascunhos" separado para testar e integrar alterações depois, facilitando a colaboração e organização em projetos de software. 
+No desenvolvimento de software (Git):
+
+    Isolamento: Cria uma cópia isolada do seu projeto para desenvolver algo novo, como uma nova funcionalidade (ex: sistema de login) ou uma correção, sem bagunçar o código que já está funcionando.
+    Trabalho paralelo: Permite que vários desenvolvedores trabalhem em diferentes partes do projeto ao mesmo tempo, cada um em sua própria branch, evitando conflitos.
+    Fluidez: Você pode criar, alternar (com git checkout), trabalhar e depois mesclar (merge) essas mudanças de volta ao código principal quando estiverem prontas e testadas.
+    Exemplo: Imagine uma árvore onde o tronco principal é a branch main, e cada galho (branch) é uma nova ideia sendo desenvolvida. 
+
+Este vídeo explica o que são branches e por que você deve usá-los:
+Related video thumbnail
+59s
+Willian Justen
+YouTube • Mar 19, 2020
+Outros contextos:
+
+    Árvores: Um galho ou ramo de uma árvore.
+    Filiais: Uma filial de uma empresa (branch office). 
+
+Em resumo, "branch" significa uma ramificação ou divisão, e no mundo da tecnologia, é uma ferramenta essencial para gerenciar o desenvolvimento de código de forma organizada e colaborativa. 
+
+
+
+
+Trabalhar com branches no Git é essencial no dia a dia para desenvolver novas funcionalidades, corrigir bugs e colaborar sem quebrar o código principal. Aqui está um guia prático e direto, com os comandos mais usados 👇
+
+🌿 O que são branches?
+
+Branches são linhas paralelas de desenvolvimento.
+A branch principal normalmente é main (ou master), e você cria outras para trabalhar em mudanças específicas.
+
+🔧 Comandos essenciais de branch
+📌 Ver branches existentes
+git branch
+
+
+Mostra as branches locais
+
+git branch -a
+
+
+Mostra branches locais e remotas
+
+➕ Criar uma nova branch
+git branch nome-da-branch
+
+
+Exemplo:
+
+git branch feature-login
+
+🔄 Trocar de branch
+git checkout nome-da-branch
+
+
+Ou (forma mais moderna):
+
+git switch nome-da-branch
+
+⚡ Criar e já trocar para a branch
+git checkout -b nome-da-branch
+
+
+Ou:
+
+git switch -c nome-da-branch
+
+🔀 Trabalhando com merge
+📥 Unir uma branch à main
+
+Vá para a branch principal:
+
+git checkout main
+
+
+Faça o merge:
+
+git merge feature-login
+
+⚠️ Resolver conflitos
+
+Se houver conflitos:
+
+Edite os arquivos manualmente
+
+Depois:
+
+git add .
+git commit
+
+🧹 Apagar branches
+🗑️ Apagar branch local
+git branch -d nome-da-branch
+
+🗑️ Apagar branch remota
+git push origin --delete nome-da-branch
+
+🌍 Trabalhando com branches remotas
+📤 Enviar branch para o GitHub
+git push origin nome-da-branch
+
+📥 Baixar branch remota
+git fetch
+git checkout nome-da-branch
+
+🔎 Ver histórico e estado
+🧭 Ver em qual branch você está
+git status
+
+🧱 Ver histórico em formato visual
+git log --oneline --graph --all
+
+🧠 Fluxo comum no dia a dia (exemplo)
+git checkout -b feature-cadastro
+# faz alterações
+git add .
+git commit -m "Adiciona tela de cadastro"
+git push origin feature-cadastro
+# depois do PR aprovado
+git checkout main
+git pull
+git merge feature-cadastro
+git branch -d feature-cadastro
+
+⭐ Boas práticas
+
+Use nomes claros: feature/login, fix/bug-header
+
+Sempre crie branch para novas funcionalidades
+
+Atualize a main antes de dar merge
+
+Prefira git switch em vez de checkout (mais claro)
+
+
+
+
+
+Referências:
+https://git-scm.com/
+https://docs.github.com/
+https://github.blog/
+
+Links Úteis:
+https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations/
+https://github.blog/2018-03-01-ddos-incident-report/
+https://news.microsoft.com/2018/06/04/microsoft-to-acquire-github-for-7-8-billion/
+https://github.blog/2023-03-09-raising-the-bar-for-software-security-github-2fa-begins-march-13/
+
+
+
+Para saber mais:
+Tech Talk: Linus Torvalds on git: https://youtu.be/4XpnKHJAok8
+ProGit: https://git-scm.com/book/en/v2
+Markdown: https://docs.github.com/pt/get-started/writing-on-github
+Conventional Commits: https://github.com/conventional-commits/conventionalcommits.org
+Chocolater: https://community.chocolatey.org/packages/git
+GitHub Desktop: https://desktop.github.com/
+GitFluence: https://gitfluence.com/
+My Octocat: https://myoctocat.com/
+GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages
+
+
